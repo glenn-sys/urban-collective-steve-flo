@@ -77,7 +77,8 @@ Siloed: no link to Urban Collective's Invoice Flo (Anna's drawdown build). Patte
 | File | What it does |
 |---|---|
 | `Setup.gs` | `setup()`: tabs, starting values (from RDG 1559/1560), drop-downs, Drive folders, Gmail labels, 10-minute trigger. `onOpen()`: the **RDG Flo** menu. |
-| `Process.gs` | `processInbox()`: reads each forwarded email with Gemini, checks it, saves the PDF to `Invoices/To claim`, adds a line to Items. `retryFailedEmails()`. Shared helpers. |
+| `Process.gs` | `processInbox()`: reads each forwarded email with Gemini, checks it, saves the PDF to `Invoices/To claim`, adds a line to Items. |
+| `Helpers.gs` | Items tab, suppliers/customers, files, `retryFailedEmails()`, loading the Control sheet, small helpers. |
 | `Invoices.gs` | `makeRdgInvoices()`: ticked Items lines become one GST and one No GST invoice per customer, as PDFs in `Invoices/<yyyy-MM>` with their backups; Register updated; Items marked Claimed. |
 | `Gemini.gs` | Gemini calls (schema JSON, retries, auto-switch if a model is retired), `testModelSpeed()`. |
 | `appsscript.json` | Time zone Pacific/Auckland, V8. |
