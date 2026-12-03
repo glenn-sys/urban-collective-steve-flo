@@ -65,9 +65,9 @@ function setup() {
   ss.getSheetByName('Suppliers').getRange('C2:C').setDataValidation(gstRule);
   items.getRange('A2:A').setNumberFormat('dd/mm/yyyy');
   items.getRange('E2:E').setNumberFormat('dd/mm/yyyy');
-  items.getRange('G2:I').setNumberFormat('#,##0.00');
+  items.getRange('G2:I').setNumberFormat('0.00');
   ss.getSheetByName('Register').getRange('B2:B').setNumberFormat('dd/mm/yyyy');
-  ss.getSheetByName('Register').getRange('F2:F').setNumberFormat('$#,##0.00');
+  ss.getSheetByName('Register').getRange('F2:F').setNumberFormat('0.00');
   ss.getSheetByName('Register').getRange('G2:G').setNumberFormat('dd/mm/yyyy');
 
   // 3. Drive folders, inside the same folder as this sheet
