@@ -1,0 +1,10 @@
+,Transaction Date,Description,Transaction Code,Particulars,Code,Reference,Other Party Name,Other Party Account Number,Other Party Particulars,Other Party Code,Other Party Reference, Amount 
+pop,30/10/2026,PAY Social Garden SocialGarden INV 2707,DIRECT DEBIT,SocialGarden,,INV 2707,Social Garden,04-2021-0106196-30,UrbanCo,,INV 2707," $(4,930.00)"
+pop,30/10/2026,PAY Social Garden SocialGarden INV 2765,DIRECT DEBIT,SocialGarden,,INV 2765,Social Garden,04-2021-0106196-30,UrbanCo,,INV 2765," $(4,930.00)"
+pop,30/10/2026,PAY Social Garden SocialGarden 06887 46128,DIRECT DEBIT,SocialGarden,,06887 46128,Social Garden,04-2021-0106196-30,UrbanCo,,06887 46128," $(4,930.00)"
+pop,31/10/2026,POS W/D Pipedrive OU Tallinn EE165.37USD @ 0.5618 conversion rate (INC. $5.45 INTERNATIONAL TRANSACTION FEE) Pipedrive OU Tallinn,EFTPOS PURCHASE,,,,,,,,, $(299.81)
+pop,14/10/2026,POS W/D KLAVIYO INC. SOFTWARE KLAVIYO.COM MAUS150.00USD @ 0.5578 conversion rate (INC. $4.97 INTERNATIONAL TRANSACTION FEE) KLAVIYO INC. SOFTWARE KLAVIYO.COM MA,EFTPOS PURCHASE,,,,,,,,, $(273.88)
+pop,23/10/2026,TRADE DEPOT LIMITED AUCKLAND,EFTPOS PURCHASE,,,,,,,,, $(233.99)
+pop,03/11/2026,Google Workspace_urbancAuckland,EFTPOS PURCHASE,,,,,,,,, $(163.58)
+TPIL payment,22/10/2026,Direct Credit TPIL Marketing 1557 Triumph Propert Ref: 1557 TPIL Marketing Triumph Propert,DIRECT CREDIT,TPIL,Marketing,1557,Triumph Propert,03-0162-0077406-00,,,," $3,953.84 "
+TPIL payment,22/10/2026,Direct Credit TPIL Marketing 1558 Triumph Propert Ref: 1558 TPIL Marketing Triumph Propert,DIRECT CREDIT,TPIL,Marketing,1558,Triumph Propert,03-0162-0077406-00,,,," $9,067.09 "
