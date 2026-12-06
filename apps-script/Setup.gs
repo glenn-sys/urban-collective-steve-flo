@@ -23,8 +23,7 @@ const SEED = {
     ['RDG address line 2', 'Ponsonby'],
     ['RDG address line 3', 'Auckland 1144'],
     ['Payment details', 'Kiwibank 38-9011-0378851-00'],
-    ['Next RDG invoice number', 1561],
-    ['Allowed senders (comma separated)', 'steve@urbanco.nz, steve@urbancollective.co.nz']
+    ['Next RDG invoice number', 1561]
   ],
   'Customers': [
     ['TPIL', 'Triumph Property Investments Limited', 'Ponsonby Pompallier project', 'Reimbursement for marketing & advertising', 'yes']
@@ -39,7 +38,7 @@ const SEED = {
     ['Lead-Flo', 'Lead-Flo', 'No GST', 'Not GST registered']
   ]
 };
-const SETUP_LABELS = ['RDG Flo', 'RDG Flo/Processed', 'RDG Flo/Error', 'RDG Flo/Ignored'];
+const SETUP_LABELS = ['RDG Flo', 'RDG Flo/Processed', 'RDG Flo/Error'];
 const FOLDERS = ['Invoices', 'Invoices/To claim'];
 
 function setup() {

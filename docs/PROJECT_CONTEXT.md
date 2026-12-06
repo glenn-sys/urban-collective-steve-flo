@@ -85,7 +85,7 @@ Siloed: no link to Urban Collective's Invoice Flo (Anna's drawdown build). Patte
 
 ### Rules in v1
 
-- Only emails from **Settings > Allowed senders** are read. Others get the label `RDG Flo/Ignored`.
+- **No sender list** (Glenn's call, 7 Dec 2026): every email that arrives at rdg@urbanco.nz is read. Anything that isn't an invoice lands on Items as a pink Check line.
 - Steve can type a note when forwarding: "no gst", "for Asset Managers", "claim 2833.33". The note beats the AI and the Suppliers tab.
 - **GST or No GST:** Steve's note, then the Suppliers tab, then a guess (NZD with GST shown = GST). A new supplier is added to Suppliers and the line marked Check.
 - **Amount to claim (NZD):** the invoice total for NZD invoices. Foreign currency lines are left blank and marked Check, so Steve types the bank's NZD amount.

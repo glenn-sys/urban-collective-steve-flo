@@ -167,12 +167,6 @@ function settings_(ss) {
   return out;
 }
 
-function isAllowed_(from, ctx) {
-  const list = String(ctx.settings['Allowed senders (comma separated)'] || '').toLowerCase()
-    .split(/[,;\s]+/).filter(String);
-  return list.some(function (a) { return from.indexOf(a) !== -1; });
-}
-
 function labelOf_(name) { return GmailApp.getUserLabelByName(name) || GmailApp.createLabel(name); }
 
 // The original email's date for a forward, if it looks believable; otherwise the date it arrived

@@ -1,6 +1,6 @@
 /**
  * RDG Flo - process the inbox (rdg@urbanco.nz)
- * Steve forwards each supplier invoice by hand. For each new email from an allowed sender:
+ * Steve forwards each supplier invoice by hand. Every email that arrives is read (no sender list):
  *   1. Gemini reads it (supplier, invoice number, date, currency, amounts, any note Steve typed).
  *   2. Plain code checks it (duplicate, missing total, foreign currency, new supplier).
  *   3. The PDF is saved in Invoices/To claim with Steve's naming: "Supplier 12345",
@@ -16,7 +16,6 @@ const COL = {   // Items tab columns (1 = A)
 const ITEM_COLS = 17;
 const LABEL_DONE = 'RDG Flo/Processed';
 const LABEL_ERROR = 'RDG Flo/Error';
-const LABEL_IGNORED = 'RDG Flo/Ignored';
 const MAX_RUN_MS = 4.5 * 60 * 1000;   // Apps Script stops at 6 minutes
 const MAX_ATTEMPTS = 3;               // give up on an email after 3 failed tries
 
@@ -66,25 +65,18 @@ function processInbox() {
 function runInbox_() {
   const started = Date.now();
   const ctx = loadCtx_(SpreadsheetApp.getActiveSpreadsheet());
-  const done = labelOf_(LABEL_DONE), error = labelOf_(LABEL_ERROR), ignored = labelOf_(LABEL_IGNORED);
+  const done = labelOf_(LABEL_DONE), error = labelOf_(LABEL_ERROR);
   const me = Session.getEffectiveUser().getEmail().toLowerCase();
   const threads = GmailApp.getInboxThreads(0, 100).reverse();   // oldest first
   let count = 0, stopped = false;
 
   for (let i = 0; i < threads.length && !stopped; i++) {
     const thread = threads[i], msgs = thread.getMessages();
-    let touched = false, failed = false, skipped = false;
+    let touched = false, failed = false;
     for (let j = 0; j < msgs.length; j++) {
       const msg = msgs[j], id = msg.getId(), s = ctx.seen[id];
-      if (s && (s.status === 'done' || s.status === 'failed' || s.status === 'ignored')) continue;
-      const from = msg.getFrom().toLowerCase();
-      if (from.indexOf(me) !== -1) { markSeen_(ctx, id, 'done', 0, 'Sent by this account'); continue; }
-      if (!isAllowed_(from, ctx)) {
-        markSeen_(ctx, id, 'ignored', 0, 'Not from an allowed sender');
-        log_(ctx, msg.getSubject(), msg.getFrom(), 'Ignored', 'Not from an allowed sender (see Settings)');
-        skipped = true;
-        continue;
-      }
+      if (s && (s.status === 'done' || s.status === 'failed')) continue;
+      if (msg.getFrom().toLowerCase().indexOf(me) !== -1) { markSeen_(ctx, id, 'done', 0, 'Sent by this account'); continue; }
       if (Date.now() - started > MAX_RUN_MS) { stopped = true; Logger.log('Stopping early to stay inside the time limit. The next run picks up the rest.'); break; }
       touched = true; count++;
       try {
@@ -102,7 +94,7 @@ function runInbox_() {
     if (touched) {
       if (failed) thread.addLabel(error);
       else { thread.addLabel(done); thread.removeLabel(error); }
-    } else if (skipped) thread.addLabel(ignored);
+    }
   }
   Logger.log(count + ' email(s) processed.');
 }
