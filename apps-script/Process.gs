@@ -75,7 +75,7 @@ function runInbox_() {
     let touched = false, failed = false;
     for (let j = 0; j < msgs.length; j++) {
       const msg = msgs[j], id = msg.getId(), s = ctx.seen[id];
-      if (s && (s.status === 'done' || s.status === 'failed')) continue;
+      if (s && s.status !== 'retry') continue;   // already handled (done, failed, or skipped by an earlier version)
       if (msg.getFrom().toLowerCase().indexOf(me) !== -1) { markSeen_(ctx, id, 'done', 0, 'Sent by this account'); continue; }
       if (Date.now() - started > MAX_RUN_MS) { stopped = true; Logger.log('Stopping early to stay inside the time limit. The next run picks up the rest.'); break; }
       touched = true; count++;
