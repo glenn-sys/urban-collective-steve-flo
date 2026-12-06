@@ -1,10 +1,8 @@
 /**
  * RDG Flo - setup
- * Builds the Control sheet tabs, the Drive folders next to it and the Gmail labels.
- * Safe to run more than once: it skips anything that already exists and never
- * overwrites values Steve has typed.
- * While testing, the inbox is checked by hand (RDG Flo > Check inbox now).
- * Once tested, run startAutoCheck() once to check it every 10 minutes.
+ * Builds the Control sheet tabs, the Drive folders next to it, the Gmail labels
+ * and the 10-minute inbox trigger. Safe to run more than once: it skips anything
+ * that already exists and never overwrites values Steve has typed.
  */
 const TABS = {
   'Items':     ['Received', 'Supplier', 'Detail', 'Supplier invoice #', 'Invoice date', 'Currency', 'Amount on invoice', 'GST on invoice',
@@ -84,19 +82,16 @@ function setup() {
     if (!GmailApp.getUserLabelByName(name)) GmailApp.createLabel(name);
   });
 
-  // 5. Default AI model (the API key is added by hand in Project Settings > Script properties)
+  // 5. Check the inbox every 10 minutes (only one trigger, however many times setup runs)
+  const exists = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'processInbox'; });
+  if (!exists) ScriptApp.newTrigger('processInbox').timeBased().everyMinutes(10).create();
+
+  // 6. Default AI model (the API key is added by hand in Project Settings > Script properties)
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('GEMINI_MODEL')) props.setProperty('GEMINI_MODEL', 'gemini-3.5-flash-lite');
 
-  Logger.log('Setup done. Tabs, folders and labels are ready. Check the inbox with RDG Flo > Check inbox now.');
+  Logger.log('Setup done. Tabs, folders, labels and the 10-minute trigger are ready.');
   if (!props.getProperty('GEMINI_API_KEY')) Logger.log('Still to do: add GEMINI_API_KEY in Project Settings > Script properties.');
-}
-
-// Run once, after testing: checks the inbox every 10 minutes (only ever makes one trigger)
-function startAutoCheck() {
-  const exists = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'processInbox'; });
-  if (!exists) ScriptApp.newTrigger('processInbox').timeBased().everyMinutes(10).create();
-  Logger.log('The inbox is now checked every 10 minutes.');
 }
 
 // The "RDG Flo" menu in the Control sheet
